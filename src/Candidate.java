@@ -1,31 +1,57 @@
+
 public class Candidate {
-    private int id;
+
+    // Attributes
+    private int candidateId;
     private String name;
-    private int score;
+    private int age;
+    private double score;
 
-    public Candidate() {
-    }
-
-    public Candidate(int id, String name) {
-        this.id = id;
+    // Constructor
+    public Candidate(int candidateId, String name,
+                     int age, double score) {
+        this.candidateId = candidateId;
         this.name = name;
-        this.score = 0;
+        this.age = age;
+        this.score = score;
     }
 
-    public void addScore(int points) {
-        score = score + points;
+    // Getters
+    public int getCandidateId() {
+        return candidateId;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public String getName() {
+        return name;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public int getAge() {
+        return age;
+    }
 
-    public int getScore() { return score; }
-    public void setScore(int score) { this.score = score; }
+    public double getScore() {
+        return score;
+    }
 
-    public String toString() {
-        return "Candidate " + id + ": " + name + ", score = " + score;
+    // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setScore(double score) {
+        this.score = score;
+    }
+
+    // Method
+    public void displayCandidate() {
+        System.out.println("Candidate ID: " + candidateId);
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+        System.out.println("Score: " + score);
     }
 }
+

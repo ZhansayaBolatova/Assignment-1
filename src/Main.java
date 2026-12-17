@@ -1,21 +1,78 @@
+
 public class Main {
+
     public static void main(String[] args) {
-        Question q1 = new Question(1, "Which keyword creates an object in Java?", 2, "new");
-        Question q2 = new Question(2, "What is the method called when an object is created?", 3, "constructor");
-        Question q3 = new Question(1, "Which keyword creates an object in Java?", 2, "new");
 
-        Exam exam1 = new Exam("Java OOP Basics", 30, 5);
-        Exam exam2 = new Exam("Java Advanced", 45, 10);
+        // Creating Question objects
+        Question q1 = new Question(
+                1, "What is Java?", "Programming language", 5
+        );
 
-        System.out.println(q1);
-        System.out.println(q2);
-        System.out.println(q3);
-        System.out.println(exam1);
-        System.out.println(exam2);
+        Question q2 = new Question(
+                2, "What keyword creates an object?",
+                "new", 5
+        );
 
-        System.out.println("q1 == q2: " + (q1 == q2));
-        System.out.println("q1 == q3: " + (q1 == q3));
-        System.out.println("q1.equals(q3): " + q1.equals(q3));
-        System.out.println("exam1.equals(exam2): " + exam1.equals(exam2));
+        // Creating Candidate objects
+        Candidate c1 = new Candidate(101, "Alex", 19, 85.5);
+        Candidate c2 = new Candidate(102, "Daniel", 20, 92.0);
+
+        // Creating Exam objects
+        Exam exam1 = new Exam(1, "Java Fundamentals", 60, 20);
+        Exam exam2 = new Exam(2, "OOP Examination", 90, 30);
+
+
+        // Displaying questions
+        System.out.println("===== QUESTIONS =====");
+        q1.displayQuestion();
+        System.out.println();
+        q2.displayQuestion();
+
+
+        // Displaying candidates
+        System.out.println("\n===== CANDIDATES =====");
+        c1.displayCandidate();
+        System.out.println();
+        c2.displayCandidate();
+
+
+        // Displaying exams
+        System.out.println("\n===== EXAMS =====");
+        exam1.displayExam();
+        System.out.println();
+        exam2.displayExam();
+
+
+        // Comparing candidates
+        System.out.println("\n===== COMPARISON =====");
+
+        if (c1.getScore() > c2.getScore()) {
+            System.out.println(c1.getName() + " has a higher score.");
+        } else if (c1.getScore() < c2.getScore()) {
+            System.out.println(c2.getName() + " has a higher score.");
+        } else {
+            System.out.println("Both candidates have equal scores.");
+        }
+
+
+        // Comparing questions
+        if (q1.getPoints() == q2.getPoints()) {
+            System.out.println("Both questions have equal points.");
+        } else {
+            System.out.println("Questions have different points.");
+        }
+
+
+        // Comparing exams
+        if (exam1.getDuration() > exam2.getDuration()) {
+            System.out.println("Exam 1 has a longer duration.");
+        } else if (exam1.getDuration() < exam2.getDuration()) {
+            System.out.println("Exam 2 has a longer duration.");
+        } else {
+            System.out.println("Both exams have equal duration.");
+        }
     }
+}
+
+void main() {
 }
